@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce8">
+<title>Para Fernanda ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;overflow-x:hidden;
+ font-family:Georgia,"Times New Roman",serif;color:#704457;
+ background:radial-gradient(circle at 15% 15%,#fff 0 3%,transparent 28%),
+ linear-gradient(135deg,#f9d9e6,#fff0f5 52%,#f4d4e2);
+}
+.float{position:fixed;pointer-events:none;color:#d88eaa;opacity:.55;animation:drift 7s ease-in-out infinite}
+.f1{top:8%;left:8%;font-size:28px}.f2{top:16%;right:10%;font-size:22px;animation-delay:1s}
+.f3{bottom:12%;left:12%;font-size:24px;animation-delay:2s}.f4{bottom:17%;right:8%;font-size:30px;animation-delay:1.5s}
+@keyframes drift{50%{transform:translateY(-17px) rotate(13deg)}}
+.card{
+ width:min(100%,570px);position:relative;text-align:center;padding:34px 25px 28px;
+ border-radius:30px;background:rgba(255,250,252,.92);border:1px solid white;
+ box-shadow:0 18px 60px rgba(139,73,101,.18);overflow:hidden
+}
+.card:before{content:"";position:absolute;inset:10px;border:1px solid #efc5d6;border-radius:22px;pointer-events:none}
+.kicker{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#b36d89}
+.heart{font-size:42px;margin:12px 0 0;display:inline-block;animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:scale(1.16)}}
+h1{font-size:clamp(35px,8vw,50px);font-weight:normal;color:#ad587b;margin:5px 0}
+.subtitle{font-size:16px;color:#987084;line-height:1.6;max-width:390px;margin:12px auto 23px}
+button{border:0;border-radius:999px;padding:14px 25px;background:#c66f91;color:#fff;font-size:15px;cursor:pointer;box-shadow:0 7px 18px #e3b3c6;transition:.2s}
+button:hover{transform:translateY(-2px);background:#ad587b}
+.letter{display:none;text-align:left;margin:24px auto 0;max-width:455px;padding:23px 21px;background:#fff7fa;border:1px solid #f0d4df;border-radius:19px;animation:reveal .65s ease}
+.letter.open{display:block}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.letter p{font-size:16px;line-height:1.8;margin:0 0 14px}
+.salute{color:#ad587b;font-size:19px;font-style:italic}
+.signature{text-align:right;color:#ad587b;font-size:19px;font-style:italic;line-height:1.6;margin-top:18px}
+.note{font:12px Arial,sans-serif;color:#b8879b;margin-top:23px}
+.petal{position:fixed;top:-30px;color:#d987a7;opacity:.65;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:420px){.card{padding:30px 19px}.letter{padding:19px 16px}.letter p{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="float f1">✧</div><div class="float f2">♡</div><div class="float f3">✿</div><div class="float f4">♡</div>
+<main class="card">
+ <div class="kicker">Un detalle hecho con cariño</div>
+ <div class="heart">♡</div>
+ <h1>Para Fernanda</h1>
+ <p class="subtitle">Hay personas que hacen los días más bonitos sin siquiera intentarlo. Tú eres una de ellas. 💗</p>
+ <button id="open" type="button">Abrir tu cartita ♡</button>
+ <section class="letter" id="letter" aria-live="polite">
+  <p class="salute">Mi querida Fernanda,</p>
+  <p>Quería regalarte estas palabritas para recordarte lo mucho que te quiero y lo especial que eres para mí.</p>
+  <p>Desde que llegaste a mi vida, muchos momentos tienen un brillo diferente. Me encanta hablar contigo, compartir risas y crear recuerdos que guardo con mucho cariño.</p>
+  <p>No prometo que todos los días sean perfectos, pero sí quiero seguir cuidando lo bonito que tenemos, escucharte, apoyarte y demostrarte con pequeños detalles lo importante que eres para mí.</p>
+  <p>Gracias por ser tú, Fernanda. Nunca dudes de lo valiosa y especial que eres. Te quiero muchísimo, y espero que esta pequeña sorpresa te saque una sonrisa tan linda como las que tú me regalas.</p>
+  <p>Con mucho cariño, hoy y siempre. ♡</p>
+  <div class="signature">Para ti, Fernanda<br>con todo mi cariño ♡</div>
+ </section>
+ <div class="note">Hecha especialmente para ti · ｡ﾟ♡</div>
+</main>
+<script>
+const btn=document.getElementById('open'),letter=document.getElementById('letter');
+btn.addEventListener('click',()=>{
+ letter.classList.toggle('open');
+ btn.textContent=letter.classList.contains('open')?'Cerrar cartita ♡':'Abrir tu cartita ♡';
+});
+const symbols=['♡','✿','✧'];
+for(let i=0;i<16;i++){
+ const e=document.createElement('span');e.className='petal';e.textContent=symbols[i%3];
+ e.style.left=Math.random()*100+'vw';e.style.animationDuration=(8+Math.random()*8)+'s';
+ e.style.animationDelay=(-Math.random()*12)+'s';e.style.fontSize=(13+Math.random()*12)+'px';
+ document.body.appendChild(e);
+}
+</script>
+</body>
+</html>
